@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Passer commande | Les 2 Loubards Sucrés</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="commande.css">
+</head>
+
+<body>
+
+    <!-- EN-TÊTE -->
+
+    <header class="order-header">
+
+        <a href="index.html" class="logo">
+            <span class="logo-mark">L2L</span>
+            <span>LES 2 LOUBARDS SUCRÉS</span>
+        </a>
+
+        <a href="index.html" class="back-link">
+            ← Retour au site
+        </a>
+
+    </header>
+
+
+    <!-- INTRODUCTION -->
+
+    <main>
+
+        <section class="order-hero">
+
+            <span class="eyebrow">✦ NOTRE BOUTIQUE ✦</span>
+
+            <h1>
+                Faites-vous<br>
+                <em>plaisir.</em>
+            </h1>
+
+            <p>
+                Choisissez vos gourmandises, composez votre panier
+                et laissez-nous préparer votre commande.
+            </p>
+
+        </section>
+
+
+        <!-- PRODUITS -->
+
+        <section class="order-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">NOS GOURMANDISES</span>
+                    <h2>Nos créations.</h2>
+                </div>
+
+                <span class="product-count">06 CRÉATIONS</span>
+            </div>
+
+            <div class="order-grid" id="product-list">
+
+                <!-- Produits ajoutés par JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- COMMANDE PERSONNALISÉE -->
+
+        <section class="custom-section">
+
+            <div class="custom-heading">
+                <span class="eyebrow">ENVIE DE QUELQUE CHOSE D'UNIQUE ?</span>
+
+                <h2>
+                    Votre création<br>
+                    <em>personnalisée.</em>
+                </h2>
+
+                <p>
+                    Un gâteau d'anniversaire, un dessert particulier
+                    ou une idée originale ? Décrivez-nous votre envie.
+                </p>
+            </div>
+
+            <label for="custom-description">
+                Décrivez votre création
+            </label>
+
+            <textarea
+                id="custom-description"
+                placeholder="Exemple : un gâteau au chocolat pour 10 personnes..."
+                rows="5"
+            ></textarea>
+
+            <div class="custom-fields">
+
+                <div>
+                    <label for="custom-people">
+                        Nombre de personnes
+                    </label>
+
+                    <input
+                        type="number"
+                        id="custom-people"
+                        min="1"
+                        placeholder="Ex : 10"
+                    >
+                </div>
+
+                <div>
+                    <label for="custom-budget">
+                        Budget souhaité (€)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="custom-budget"
+                        min="0"
+                        step="0.50"
+                        placeholder="Ex : 35"
+                    >
+                </div>
+
+            </div>
+
+            <label for="custom-inspiration">
+                Photo d'inspiration (facultatif)
+            </label>
+
+            <input
+                type="file"
+                id="custom-inspiration"
+                accept="image/*"
+            >
+
+            <p class="custom-note">
+                Les créations personnalisées feront l'objet
+                d'un devis avant confirmation.
+            </p>
+
+        </section>
+
+
+        <!-- PANIER -->
+
+        <section class="basket-section" id="panier">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">VOTRE SÉLECTION</span>
+                    <h2>Votre panier.</h2>
+                </div>
+
+                <span class="basket-icon">✦</span>
+            </div>
+
+            <div id="basket-content" class="basket-content">
+
+                <p class="empty-basket">
+                    Votre panier est encore vide.
+                </p>
+
+            </div>
+
+            <div class="basket-total">
+
+                <span>TOTAL ESTIMÉ</span>
+
+                <strong id="basket-total">0,00 €</strong>
+
+            </div>
+
+            <p class="basket-note">
+                Le montant des créations personnalisées
+                sera confirmé après étude de votre demande.
+            </p>
+
+        </section>
+
+
+        <!-- INFORMATIONS CLIENT -->
+
+        <section class="customer-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DERNIÈRE ÉTAPE</span>
+                    <h2>Vos informations.</h2>
+                </div>
+            </div>
+
+            <div class="customer-grid">
+
+                <div>
+                    <label for="customer-name">Nom et prénom *</label>
+                    <input type="text" id="customer-name" placeholder="Votre nom">
+                </div>
+
+                <div>
+                    <label for="customer-phone">Téléphone *</label>
+                    <input type="tel" id="customer-phone" placeholder="06 00 00 00 00">
+                </div>
+
+                <div>
+                    <label for="customer-email">Adresse e-mail *</label>
+                    <input type="email" id="customer-email" placeholder="vous@exemple.fr">
+                </div>
+
+                <div>
+                    <label for="customer-date">Date souhaitée *</label>
+                    <input type="date" id="customer-date">
+                </div>
+
+            </div>
+
+            <label for="customer-message">
+                Informations complémentaires
+            </label>
+
+            <textarea
+                id="customer-message"
+                rows="4"
+                placeholder="Précisions sur votre commande..."
+            ></textarea>
+
+            <button type="button" class="submit-order" id="submit-order">
+                ENVOYER MA DEMANDE
+                <span>↗</span>
+            </button>
+
+            <p class="form-note">
+                Votre demande sera envoyée pour confirmation.
+                La commande ne sera définitive qu'après notre réponse.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIED DE PAGE -->
+
+    <footer class="order-footer">
+
+        <span>LES 2 LOUBARDS SUCRÉS</span>
+
+        <a href="index.html">Retour à l'accueil ↑</a>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="commande.js"></script>
+
+</body>
+</html>
