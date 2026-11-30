@@ -3,8 +3,7 @@ import streamlit as st
 
 st.set_page_config(
     page_title="Les 2 Loubards Sucrés",
-    layout="wide",
-    initial_sidebar_state="collapsed"
+    layout="wide"
 )
 
 st.markdown("""
@@ -12,7 +11,6 @@ st.markdown("""
     #MainMenu, footer, header {
         visibility: hidden;
     }
-
     .block-container {
         padding: 0;
         max-width: 100%;
@@ -20,8 +18,10 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+st.write("Chargement du site...")
+
 st.iframe(
-    "/app/static/index.html",
+    "static/index.html",
     height=1800,
-    width="stretch"
+    scrolling=True
 )
