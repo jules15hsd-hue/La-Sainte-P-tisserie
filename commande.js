@@ -1,4 +1,4 @@
-static/
+
 emailjs.init({
     publicKey: "5S89ekjHvKYTR3wp7"
 });
