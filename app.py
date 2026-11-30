@@ -2,23 +2,14 @@
 import streamlit as st
 from pathlib import Path
 
-st.set_page_config(
-    page_title="Les 2 Loubards Sucrés",
-    layout="wide"
-)
+st.set_page_config(page_title="Test")
 
-dossier = Path(__file__).parent
+fichier = Path(__file__).parent / "index.html"
 
-html = (dossier / "index.html").read_text(encoding="utf-8")
+st.title("Test du site")
 
-html = html.replace(
-    'href="style.css"',
-    'href="/app/static/style.css"'
-)
-
-html = html.replace(
-    'src="script.js"',
-    'src="/app/static/script.js"'
-)
-
-st.components.v1.html(html, height=1800, scrolling=True)
+if fichier.exists():
+    st.success("index.html est bien trouvé !")
+    st.code(fichier.read_text(encoding="utf-8")[:1000], language="html")
+else:
+    st.error("index.html est introuvable !")
