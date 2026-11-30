@@ -19,7 +19,7 @@ const products = [
         name: "Kouign-amann",
         price: 4.50,
         description: "Une spécialité bretonne, généreuse et caramélisée.",
-        image: "https://images.unsplash.com/photo-1608198093002-ad4e005484df?w=800"
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kouign_amann_closeup.jpg?width=800"
     },
 
     {
@@ -59,7 +59,7 @@ const products = [
         name: "Pains au chocolat",
         price: 1.50,
         description: "Une pâte feuilletée avec un cœur chocolaté.",
-        image: "https://images.unsplash.com/photo-1608198093002-ad4e005484df?w=800"
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pain_au_chocolat_chocolate_croissant_Stroud_Gloucestershire_01.jpg?width=800"
     }
 
 ];
