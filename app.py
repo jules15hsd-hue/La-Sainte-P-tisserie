@@ -1,27 +1,24 @@
 
 import streamlit as st
+from pathlib import Path
 
 st.set_page_config(
     page_title="Les 2 Loubards Sucrés",
-    layout="wide",
-    initial_sidebar_state="collapsed"
+    layout="wide"
 )
 
-st.markdown("""
-<style>
-    #MainMenu, footer, header {
-        visibility: hidden;
-    }
+dossier = Path(__file__).parent
 
-    .block-container {
-        padding: 0;
-        max-width: 100%;
-    }
-</style>
-""", unsafe_allow_html=True)
+html = (dossier / "index.html").read_text(encoding="utf-8")
 
-st.iframe(
-    "/app/static/index.html",
-    height=1800,
-    width="stretch"
+html = html.replace(
+    'href="style.css"',
+    'href="/app/static/style.css"'
 )
+
+html = html.replace(
+    'src="script.js"',
+    'src="/app/static/script.js"'
+)
+
+st.components.v1.html(html, height=1800, scrolling=True)
