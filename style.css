@@ -11,6 +11,7 @@
     --gold: #B89760;
     --gold-light: #D3B783;
     --brown: #35251C;
+    --mocha: #5C4332;
     --text: #75675A;
     --white: #FFFFFF;
 }
@@ -53,7 +54,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #5C4332;
+    background: var(--mocha) !important;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -148,7 +149,6 @@ img {
     font-size: 26px;
     cursor: pointer;
 }
-
 
 /* ==================================================
    ACCUEIL
@@ -573,8 +573,3 @@ img {
     border: 1px solid rgba(211, 183, 131, 0.55);
     color: var(--gold-light);
     font-size: 10px;
-    letter-spacing: 1.3px;
-    transition: 0.3s;
-}
-
-.contact-secondary:hover {
