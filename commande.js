@@ -29,12 +29,12 @@ const products = [
         image: "https://unsplash.com"
     },
 
-    {
+       {
         id: 3,
         name: "Flan pâtissier",
         price: 5.50,
         description: "Un flan onctueux à la belle vanille.",
-        image: "https://clickmiam.fr"
+        image: "9d4fd8b45e47c510982ac49b3599316c.jpg"
     },
 
     {
