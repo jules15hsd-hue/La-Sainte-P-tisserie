@@ -1,4 +1,3 @@
-
 emailjs.init({
     publicKey: "5S89ekjHvKYTR3wp7"
 });
@@ -19,7 +18,7 @@ const products = [
         name: "Kouign-amann",
         price: 4.50,
         description: "Une spécialité bretonne, généreuse et caramélisée.",
-       image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kouign_amann.jpg"
+        image: "https://unsplash.com"
     },
 
     {
@@ -27,7 +26,7 @@ const products = [
         name: "Tiramisu",
         price: 6.00,
         description: "Un dessert gourmand et généreusement crémeux.",
-        image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800"
+        image: "https://unsplash.com"
     },
 
     {
@@ -35,7 +34,7 @@ const products = [
         name: "Flan pâtissier",
         price: 5.50,
         description: "Un flan onctueux à la belle vanille.",
-        image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800"
+        image: "https://clickmiam.fr"
     },
 
     {
@@ -43,7 +42,7 @@ const products = [
         name: "Cookies",
         price: 3.50,
         description: "Des cookies généreux et gourmands.",
-        image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=800"
+        image: "https://unsplash.com"
     },
 
     {
@@ -51,7 +50,7 @@ const products = [
         name: "Croissants",
         price: 1.50,
         description: "De délicieux croissants pur beurre.",
-        image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800"
+        image: "https://unsplash.com"
     },
 
     {
@@ -59,7 +58,7 @@ const products = [
         name: "Pains au chocolat",
         price: 1.50,
         description: "Une pâte feuilletée avec un cœur chocolaté.",
-       image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pain_au_chocolat.JPG"
+        image: "https://unsplash.com"
     }
 
 ];
@@ -359,8 +358,6 @@ function createOrderSummary() {
 // 9. VALIDATION DE LA COMMANDE
 // ==================================================
 
-
-
 async function submitOrder() {
 
     const name = document.getElementById("customer-name").value.trim();
@@ -414,91 +411,3 @@ async function submitOrder() {
     const button = document.getElementById("submit-order");
     const originalText = button.textContent;
 
-    button.disabled = true;
-    button.textContent = "ENVOI EN COURS...";
-
-    try {
-
-        await emailjs.send(
-            "service_x3qb15m",
-            "template_xtear04",
-            {
-                name: name,
-                phone: phone,
-                email: email,
-                date: date,
-                summary: summary,
-                custom_description: customDescription || "Aucune",
-                people: people,
-                budget: budget,
-                message: message
-            }
-        );
-
-        const customerSection =
-            document.querySelector(".customer-section");
-
-        customerSection.innerHTML = `
-            <div class="order-success">
-
-                <div class="success-icon">✓</div>
-
-                <span class="eyebrow">
-                    ✦ COMMANDE ENVOYÉE ✦
-                </span>
-
-                <h2>Merci ${name} !</h2>
-
-                <p>
-                    Votre commande a bien été transmise.
-                    Nous vous répondrons dès que possible.
-                </p>
-
-                <div class="success-summary">
-                    <h3>Votre récapitulatif</h3>
-                    <pre id="success-summary-text"></pre>
-                </div>
-
-                <a href="index.html" class="success-home">
-                    RETOUR À L'ACCUEIL ↗
-                </a>
-
-            </div>
-        `;
-
-        document.getElementById("success-summary-text").textContent =
-            summary;
-
-        window.scrollTo({
-            top: customerSection.offsetTop - 30,
-            behavior: "smooth"
-        });
-
-    } catch (error) {
-
-        console.error("Erreur EmailJS :", error);
-
-        alert("L'envoi a échoué. Vérifie la configuration EmailJS et réessaie.");
-
-        button.disabled = false;
-        button.textContent = originalText;
-    }
-}
-
-
-
-
-// ==================================================
-// 10. INITIALISATION
-// ==================================================
-
-displayProducts();
-
-updateCart();
-
-document.getElementById("submit-order").addEventListener(
-    "click",
-    submitOrder
-);
-
-console.log("La Sainte-Pâtisserie : boutique chargée !");
