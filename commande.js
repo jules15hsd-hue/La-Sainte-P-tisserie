@@ -18,7 +18,7 @@ const products = [
         name: "Kouign-amann",
         price: 4.50,
         description: "Une spécialité bretonne, généreuse et caramélisée.",
-        image: "https://unsplash.com"
+        image: "https://petitsfrenchies.com"
     },
 
     {
@@ -29,7 +29,7 @@ const products = [
         image: "https://unsplash.com"
     },
 
-       {
+    {
         id: 3,
         name: "Flan pâtissier",
         price: 5.50,
@@ -58,7 +58,7 @@ const products = [
         name: "Pains au chocolat",
         price: 1.50,
         description: "Une pâte feuilletée avec un cœur chocolaté.",
-        image: "https://unsplash.com"
+        image: "https://philippeconticini.fr"
     }
 
 ];
@@ -368,9 +368,6 @@ async function submitOrder() {
     const customDescription =
         document.getElementById("custom-description").value.trim();
 
-    const inspiration =
-        document.getElementById("custom-inspiration").files[0];
-
     const hasProduct = Object.keys(cart).length > 0;
 
     if (!hasProduct && !customDescription) {
@@ -410,4 +407,9 @@ async function submitOrder() {
 
     const button = document.getElementById("submit-order");
     const originalText = button.textContent;
+
+    button.disabled = true;
+    button.textContent = "ENVOI EN COURS...";
+
+    try {
 
