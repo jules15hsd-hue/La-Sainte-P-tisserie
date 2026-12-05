@@ -53,11 +53,11 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--cream);
+    background: #5C4332;
     position: sticky;
     top: 0;
     z-index: 100;
-    border-bottom: 1px solid rgba(184, 151, 96, 0.2);
+    border-bottom: 1px solid rgba(211, 183, 131, 0.35);
 }
 
 /* LOGO */
@@ -114,28 +114,28 @@ img {
 
 .navigation a {
     font-size: 11px;
-    color: var(--text);
+    color: var(--cream);
     transition: color 0.3s;
 }
 
 .navigation a:hover {
-    color: var(--gold);
+    color: var(--gold-light);
 }
 
 /* BOUTON NAVIGATION */
 
 .header-button {
     padding: 14px 23px;
-    border: 1px solid var(--gold);
+    border: 1px solid var(--gold-light);
     font-size: 10px;
     letter-spacing: 1.5px;
-    color: var(--gold);
+    color: var(--gold-light);
     transition: 0.3s;
 }
 
 .header-button:hover {
-    background: var(--gold);
-    color: white;
+    background: var(--gold-light);
+    color: var(--brown);
 }
 
 /* MENU MOBILE */
@@ -144,10 +144,11 @@ img {
     display: none;
     border: none;
     background: none;
-    color: var(--brown);
+    color: var(--gold-light);
     font-size: 26px;
     cursor: pointer;
 }
+
 
 /* ==================================================
    ACCUEIL
