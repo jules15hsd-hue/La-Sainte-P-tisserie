@@ -1,269 +1,225 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Passer commande | La Sainte-Pâtisserie</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="commande.css">
 </head>
 
 <body>
 
-    <!-- EN-TÊTE -->
-
     <header class="order-header">
-
         <a href="index.html" class="logo">
             <span class="logo-mark">L2L</span>
             <span>La Sainte-Pâtisserie</span>
         </a>
-
-        <a href="index.html" class="back-link">
-            ← Retour au site
-        </a>
-
+        <a href="index.html" class="back-link">← Retour au site</a>
     </header>
 
-
-    <!-- INTRODUCTION -->
-
     <main>
-
         <section class="order-hero">
-
             <span class="eyebrow">✦ NOTRE BOUTIQUE ✦</span>
-
-            <h1>
-                Faites-vous<br>
-                <em>plaisir.</em>
-            </h1>
-
-            <p>
-                Choisissez vos gourmandises, composez votre panier
-                et laissez-nous préparer votre commande.
-            </p>
-
+            <h1>Faites-vous<br><em>plaisir.</em></h1>
+            <p>Choisissez vos gourmandises, composez votre panier et laissez-nous préparer votre commande.</p>
         </section>
 
-
-        <!-- PRODUITS -->
-
         <section class="order-section">
-
             <div class="section-heading">
                 <div>
                     <span class="eyebrow">NOS GOURMANDISES</span>
                     <h2>Nos créations.</h2>
                 </div>
-
                 <span class="product-count">06 CRÉATIONS</span>
             </div>
-
-            <div class="order-grid" id="product-list">
-
-                <!-- Produits ajoutés par JavaScript -->
-
-            </div>
-
+            <div class="order-grid" id="product-list"></div>
         </section>
-
-
-        <!-- COMMANDE PERSONNALISÉE -->
 
         <section class="custom-section">
-
             <div class="custom-heading">
                 <span class="eyebrow">ENVIE DE QUELQUE CHOSE D'UNIQUE ?</span>
-
-                <h2>
-                    Votre création<br>
-                    <em>personnalisée.</em>
-                </h2>
-
-                <p>
-                    Un gâteau d'anniversaire, un dessert particulier
-                    ou une idée originale ? Décrivez-nous votre envie.
-                </p>
+                <h2>Votre création<br><em>personnalisée.</em></h2>
+                <p>Un gâteau d'anniversaire, un dessert particulier ou une idée originale ? Décrivez-nous votre envie.</p>
             </div>
-
-            <label for="custom-description">
-                Décrivez votre création
-            </label>
-
-            <textarea
-                id="custom-description"
-                placeholder="Exemple : un gâteau au chocolat pour 10 personnes..."
-                rows="5"
-            ></textarea>
-
+            <label for="custom-description">Décrivez votre création</label>
+            <textarea id="custom-description" placeholder="Exemple : un gâteau au chocolat pour 10 personnes..." rows="5"></textarea>
             <div class="custom-fields">
-
                 <div>
-                    <label for="custom-people">
-                        Nombre de personnes
-                    </label>
-
-                    <input
-                        type="number"
-                        id="custom-people"
-                        min="1"
-                        placeholder="Ex : 10"
-                    >
+                    <label for="custom-people">Nombre de personnes</label>
+                    <input type="number" id="custom-people" min="1" placeholder="Ex : 10">
                 </div>
-
                 <div>
-                    <label for="custom-budget">
-                        Budget souhaité (€)
-                    </label>
-
-                    <input
-                        type="number"
-                        id="custom-budget"
-                        min="0"
-                        step="0.50"
-                        placeholder="Ex : 35"
-                    >
+                    <label for="custom-budget">Budget souhaité (€)</label>
+                    <input type="number" id="custom-budget" min="0" step="0.50" placeholder="Ex : 35">
                 </div>
-
             </div>
-
-            <label for="custom-inspiration">
-                Photo d'inspiration (facultatif)
-            </label>
-
-            <input
-                type="file"
-                id="custom-inspiration"
-                accept="image/*"
-            >
-
-            <p class="custom-note">
-                Les créations personnalisées feront l'objet
-                d'un devis avant confirmation.
-            </p>
-
+            <label for="custom-inspiration">Photo d'inspiration (facultatif)</label>
+            <input type="file" id="custom-inspiration" accept="image/*">
+            <p class="custom-note">Les créations personnalisées feront l'objet d'un devis avant confirmation.</p>
         </section>
 
-
-        <!-- PANIER -->
-
         <section class="basket-section" id="panier">
-
             <div class="section-heading">
                 <div>
                     <span class="eyebrow">VOTRE SÉLECTION</span>
                     <h2>Votre panier.</h2>
                 </div>
-
                 <span class="basket-icon">✦</span>
             </div>
-
             <div id="basket-content" class="basket-content">
-
-                <p class="empty-basket">
-                    Votre panier est encore vide.
-                </p>
-
+                <p class="empty-basket">Votre panier est encore vide.</p>
             </div>
-
             <div class="basket-total">
-
                 <span>TOTAL ESTIMÉ</span>
-
                 <strong id="basket-total">0,00 €</strong>
-
             </div>
-
-            <p class="basket-note">
-                Le montant des créations personnalisées
-                sera confirmé après étude de votre demande.
-            </p>
-
+            <p class="basket-note">Le montant des créations personnalisées sera confirmé après étude de votre demande.</p>
         </section>
 
-
-        <!-- INFORMATIONS CLIENT -->
-
         <section class="customer-section">
-
             <div class="section-heading">
                 <div>
                     <span class="eyebrow">DERNIÈRE ÉTAPE</span>
                     <h2>Vos informations.</h2>
                 </div>
             </div>
-
             <div class="customer-grid">
-
                 <div>
                     <label for="customer-name">Nom et prénom *</label>
                     <input type="text" id="customer-name" placeholder="Votre nom">
                 </div>
-
                 <div>
                     <label for="customer-phone">Téléphone *</label>
                     <input type="tel" id="customer-phone" placeholder="06 00 00 00 00">
                 </div>
-
                 <div>
                     <label for="customer-email">Adresse e-mail *</label>
                     <input type="email" id="customer-email" placeholder="vous@exemple.fr">
                 </div>
-
                 <div>
                     <label for="customer-date">Date souhaitée *</label>
                     <input type="date" id="customer-date">
                 </div>
-
             </div>
-
-            <label for="customer-message">
-                Informations complémentaires
-            </label>
-
-            <textarea
-                id="customer-message"
-                rows="4"
-                placeholder="Précisions sur votre commande..."
-            ></textarea>
-
-            <button type="button" class="submit-order" id="submit-order">
-                ENVOYER MA DEMANDE
-                <span>↗</span>
-            </button>
-
-            <p class="form-note">
-                Votre demande sera envoyée pour confirmation.
-                La commande ne sera définitive qu'après notre réponse.
-            </p>
-
+            <label for="customer-message">Informations complémentaires</label>
+            <textarea id="customer-message" rows="4" placeholder="Précisions sur votre commande..."></textarea>
+            <button type="button" class="submit-order" id="submit-order">ENVOYER MA DEMANDE <span>↗</span></button>
+            <p class="form-note">Votre demande sera envoyée pour confirmation. La commande ne sera définitive qu'après notre réponse.</p>
         </section>
-
     </main>
 
-
-    <!-- PIED DE PAGE -->
-
     <footer class="order-footer">
-
         <span>La Sainte-Pâtisserie</span>
-
         <a href="index.html">Retour à l'accueil ↑</a>
-
     </footer>
 
+    <script src="https://jsdelivr.net"></script>
+    <script>
+        emailjs.init({ publicKey: "5S89ekjHvKYTR3wp7" });
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="commande.js"></script>
+        const products = [
+            {
+                id: 1,
+                name: "Kouign-amann",
+                price: 4.50,
+                description: "Une spécialité bretonne, généreuse et caramélisée.",
+                image: "https://petitsfrenchies.com"
+            },
+            {
+                id: 2,
+                name: "Tiramisu",
+                price: 6.00,
+                description: "Un dessert gourmand et généreusement crémeux.",
+                image: "https://unsplash.com"
+            },
+            {
+                id: 3,
+                name: "Flan pâtissier",
+                price: 5.50,
+                description: "Un flan onctueux à la belle vanille.",
+                image: "9d4fd8b45e47c510982ac49b3599316c.jpg"
+            },
+            {
+                id: 4,
+                name: "Cookies",
+                price: 3.50,
+                description: "Des cookies généreux et gourmands.",
+                image: "https://unsplash.com"
+            },
+            {
+                id: 5,
+                name: "Croissants",
+                price: 1.50,
+                description: "De délicieux croissants pur beurre.",
+                image: "https://unsplash.com"
+            },
+            {
+                id: 6,
+                name: "Pains au chocolat",
+                price: 1.50,
+                description: "Une pâte feuilletée avec un cœur chocolaté.",
+                image: "https://philippeconticini.fr"
+            }
+        ];
 
-</body>
-</html>
+        let cart = {};
+
+        function formatPrice(price) {
+            return price.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+        }
+
+        function displayProducts() {
+            const productList = document.getElementById("product-list");
+            productList.innerHTML = products.map(product => `
+                <article class="product-card">
+                    <div class="product-image-wrap">
+                        <img src="${product.image}" alt="${product.name}" class="product-image" loading="lazy">
+                        <span class="product-tag">FAIT AVEC PASSION</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                        <div class="product-bottom">
+                            <span class="product-price">${formatPrice(product.price)}</span>
+                            <div class="quantity-control">
+                                <button type="button" onclick="changeQuantity(${product.id}, -1)" aria-label="Retirer un ${product.name}">−</button>
+                                <span id="quantity-${product.id}">0</span>
+                                <button type="button" onclick="changeQuantity(${product.id}, 1)" aria-label="Ajouter un ${product.name}">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function changeQuantity(productId, amount) {
+            const currentQuantity = cart[productId] || 0;
+            const newQuantity = Math.max(0, currentQuantity + amount);
+            if (newQuantity === 0) {
+                delete cart[productId];
+            } else {
+                cart[productId] = newQuantity;
+            }
+            updateCart();
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            products.forEach(product => {
+                total += product.price * (cart[product.id] || 0);
+            });
+            return total;
+        }
+
+        function updateCart() {
+            const basketContent = document.getElementById("basket-content");
+            let html = "";
+            products.forEach(product => {
+                const quantity = cart[product.id] || 0;
+                const quantityElement = document.getElementById(`quantity-${product.id}`);
+                if (quantityElement) quantityElement.textContent = quantity;
+                if (quantity > 0) {
