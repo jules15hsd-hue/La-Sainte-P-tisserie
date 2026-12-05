@@ -712,7 +712,7 @@ img {
 
 .contact h2 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(45px, 6vw, 68px);
+    font-size: clamp(15px, 6vw, 18px);
     line-height: 1.2;
     font-weight: 400;
 }
