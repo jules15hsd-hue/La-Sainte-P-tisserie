@@ -1,8 +1,10 @@
- 
-/* ==========================================
-   La Sainte-Pâtisserie
+
+/* ==================================================
+   LA SAINTE-PÂTISSERIE
    IDENTITÉ VISUELLE PREMIUM
-========================================== */
+================================================== */
+
+/* VARIABLES */
 
 :root {
     --cream: #F7F2E9;
@@ -13,6 +15,8 @@
     --text: #75675A;
     --white: #FFFFFF;
 }
+
+/* RESET */
 
 * {
     margin: 0;
@@ -36,15 +40,16 @@ a {
 }
 
 img {
-    width: 100%;
     display: block;
-    object-fit: cover;
+    max-width: 100%;
 }
 
-/* NAVIGATION */
+/* ==================================================
+   NAVIGATION
+================================================== */
 
 .header {
-    height: 105px;
+    height: 85px;
     padding: 0 7%;
     display: flex;
     align-items: center;
@@ -53,15 +58,31 @@ img {
     position: sticky;
     top: 0;
     z-index: 100;
-    border-bottom: 1px solid rgba(184,151,96,.2);
+    border-bottom: 1px solid rgba(184, 151, 96, 0.2);
 }
 
-.logo {
+/* LOGO */
+
+.header .logo {
+    width: 30px;
+    height: 30px;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    gap: 4px;
+    justify-content: flex-start;
+    flex-shrink: 0;
 }
+
+.header .logo-image {
+    width: 30px !important;
+    height: 30px !important;
+    max-width: 30px !important;
+    max-height: 30px !important;
+    object-fit: contain !important;
+    display: block;
+}
+
+/* Ancien logo texte, si utilisé ailleurs */
 
 .logo-symbol {
     font-family: 'Playfair Display', serif;
@@ -87,6 +108,8 @@ img {
     letter-spacing: 3px;
 }
 
+/* LIENS DE NAVIGATION */
+
 .navigation {
     display: flex;
     align-items: center;
@@ -96,12 +119,14 @@ img {
 .navigation a {
     font-size: 11px;
     color: var(--text);
-    transition: .3s;
+    transition: color 0.3s;
 }
 
 .navigation a:hover {
     color: var(--gold);
 }
+
+/* BOUTON NAVIGATION */
 
 .header-button {
     padding: 14px 23px;
@@ -109,13 +134,15 @@ img {
     font-size: 10px;
     letter-spacing: 1.5px;
     color: var(--gold);
-    transition: .3s;
+    transition: 0.3s;
 }
 
 .header-button:hover {
     background: var(--gold);
     color: white;
 }
+
+/* MENU MOBILE */
 
 .menu-toggle {
     display: none;
@@ -126,7 +153,9 @@ img {
     cursor: pointer;
 }
 
-/* ACCUEIL */
+/* ==================================================
+   ACCUEIL
+================================================== */
 
 .hero {
     min-height: 690px;
@@ -135,19 +164,9 @@ img {
     align-items: center;
     padding: 90px 10%;
     overflow: hidden;
+    isolation: isolate;
     background: var(--brown);
     color: white;
-}
-
-
-/* ==================================================
-   GRANDE IMAGE D'ACCUEIL
-   ================================================== */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
 }
 
 .hero-background {
@@ -170,23 +189,6 @@ img {
 
     transform: scale(1.02);
 }
-
-/* Adaptation téléphone */
-
-@media (max-width: 768px) {
-    .hero-background {
-        background-position: 58% center;
-
-        background-image:
-            linear-gradient(
-                90deg,
-                rgba(45, 29, 21, 0.78),
-                rgba(45, 29, 21, 0.35)
-            ),
-            url("images/hero-patisserie.jpg");
-    }
-}
-
 
 .hero-content {
     position: relative;
@@ -228,6 +230,8 @@ img {
     margin: 30px 0;
 }
 
+/* BOUTON PRINCIPAL */
+
 .button-primary {
     display: inline-flex;
     align-items: center;
@@ -238,7 +242,7 @@ img {
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 1.5px;
-    transition: .3s;
+    transition: 0.3s;
 }
 
 .button-primary:hover {
@@ -268,20 +272,25 @@ img {
     margin-left: 10px;
 }
 
-/* ANIMATION */
+/* ==================================================
+   ANIMATIONS
+================================================== */
 
 @keyframes appear {
     from {
         opacity: 0;
         transform: translateY(25px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* BANDEAU */
+/* ==================================================
+   BANDEAU DÉFILANT
+================================================== */
 
 .marquee {
     overflow: hidden;
@@ -299,15 +308,24 @@ img {
 }
 
 @keyframes move {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
 }
 
-/* SECTIONS */
+/* ==================================================
+   SECTIONS
+================================================== */
 
 .section {
     padding: 110px 9%;
 }
+
+/* INTRODUCTION */
 
 .intro {
     text-align: center;
@@ -341,7 +359,9 @@ img {
     color: var(--text);
 }
 
-/* CATALOGUE */
+/* ==================================================
+   CATALOGUE
+================================================== */
 
 .creations {
     background: #F0E8DC;
@@ -369,12 +389,25 @@ img {
 
 .product-card {
     background: var(--cream);
-    transition: transform .4s;
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease,
+        box-shadow 0.4s ease;
+}
+
+.product-card.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .product-card:hover {
     transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(53, 37, 28, 0.12);
 }
+
+/* IMAGES PRODUITS */
 
 .product-image {
     height: 320px;
@@ -384,12 +417,14 @@ img {
 }
 
 .product-image img {
+    width: 100%;
     height: 100%;
-    transition: transform .6s;
+    object-fit: cover;
+    transition: transform 0.6s;
 }
 
-.product-card:hover img {
-    transform: scale(1.07);
+.product-card:hover .product-image img {
+    transform: scale(1.08);
 }
 
 .product-tag {
@@ -402,6 +437,18 @@ img {
     font-size: 9px;
     letter-spacing: 1.5px;
 }
+
+.product-number {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    opacity: 0.85;
+}
+
+/* INFORMATIONS PRODUITS */
 
 .product-info {
     padding: 25px;
@@ -426,7 +473,9 @@ img {
     color: var(--gold);
 }
 
-/* NOTRE MAISON */
+/* ==================================================
+   NOTRE MAISON
+================================================== */
 
 .maison {
     display: grid;
@@ -437,10 +486,13 @@ img {
 
 .maison-image {
     height: 490px;
+    overflow: hidden;
 }
 
 .maison-image img {
+    width: 100%;
     height: 100%;
+    object-fit: cover;
 }
 
 .maison-content p {
@@ -460,26 +512,112 @@ img {
     letter-spacing: 1px;
 }
 
-/* CONTACT */
+/* ==================================================
+   CONTACT PREMIUM
+================================================== */
 
 .contact {
-    text-align: center;
-    background: var(--brown);
+    position: relative;
+    overflow: hidden;
+    padding: 125px 9%;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(184, 151, 96, 0.18),
+            transparent 55%
+        ),
+        var(--brown);
     color: white;
+    text-align: center;
+}
+
+.contact-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: auto;
+}
+
+.contact .eyebrow {
+    margin-bottom: 30px;
 }
 
 .contact h2 {
-    font-size: 55px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 55px);
+    line-height: 1.2;
+    font-weight: 400;
 }
 
-.contact p {
-    margin: 25px 0 35px;
+.contact h2 em {
+    color: var(--gold-light);
+}
+
+.contact-description {
+    max-width: 550px;
+    margin: 28px auto 38px;
     color: #D5C9B9;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 2;
 }
 
-/* FOOTER */
+/* BOUTONS CONTACT */
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.contact-secondary {
+    padding: 18px 24px;
+    border: 1px solid rgba(211, 183, 131, 0.55);
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    transition: 0.3s;
+}
+
+.contact-secondary:hover {
+    background: var(--gold-light);
+    color: var(--brown);
+}
+
+/* COORDONNÉES */
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 65px;
+}
+
+.contact-details span {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.contact-details a {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+.contact-signature {
+    margin-top: 75px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(211, 183, 131, 0.25);
+    color: #BDAE9C;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* ==================================================
+   FOOTER
+================================================== */
 
 .footer {
     padding: 60px 9% 25px;
@@ -516,7 +654,9 @@ img {
     color: #BDAE9C;
 }
 
-/* RESPONSIVE */
+/* ==================================================
+   RESPONSIVE TABLETTES
+================================================== */
 
 @media (max-width: 900px) {
 
@@ -545,6 +685,10 @@ img {
     }
 }
 
+/* ==================================================
+   RESPONSIVE TÉLÉPHONES
+================================================== */
+
 @media (max-width: 650px) {
 
     .header {
@@ -552,12 +696,16 @@ img {
         padding: 0 6%;
     }
 
-    .logo-symbol {
-        font-size: 25px;
+    .header .logo {
+        width: 30px;
+        height: 30px;
     }
 
-    .logo-name {
-        font-size: 8px;
+    .header .logo-image {
+        width: 30px !important;
+        height: 30px !important;
+        max-width: 30px !important;
+        max-height: 30px !important;
     }
 
     .header-button {
@@ -576,7 +724,7 @@ img {
         width: 100%;
         background: var(--cream);
         flex-direction: column;
-        align-items: start;
+        align-items: flex-start;
         padding: 25px 7%;
         border-bottom: 1px solid var(--beige);
     }
@@ -588,6 +736,18 @@ img {
     .hero {
         min-height: 650px;
         padding: 65px 7%;
+    }
+
+    .hero-background {
+        background-position: 58% center;
+
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(45, 29, 21, 0.78),
+                rgba(45, 29, 21, 0.35)
+            ),
+            url("images/hero-patisserie.jpg");
     }
 
     .hero h1 {
@@ -614,7 +774,7 @@ img {
     }
 
     .section-top {
-        align-items: start;
+        align-items: flex-start;
     }
 
     .collection-number {
@@ -639,148 +799,6 @@ img {
         height: 320px;
     }
 
-    .footer-bottom {
-        flex-direction: column;
-        gap: 18px;
-    }
-}
-
-/* =====================================
-   ANIMATIONS DU CATALOGUE
-===================================== */
-
-.product-card {
-    opacity: 0;
-    transform: translateY(35px);
-    transition:
-        opacity 0.7s ease,
-        transform 0.7s ease,
-        box-shadow 0.4s ease;
-}
-
-.product-card.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.product-card:hover {
-    box-shadow: 0 18px 40px rgba(53, 37, 28, 0.12);
-}
-
-.product-card:hover .product-image img {
-    transform: scale(1.08);
-}
-
-.product-number {
-    position: absolute;
-    bottom: 15px;
-    right: 15px;
-    color: white;
-    font-family: 'Playfair Display', serif;
-    font-size: 30px;
-    opacity: 0.85;
-}
-
-
-/* =====================================
-   CONTACT PREMIUM
-===================================== */
-
-.contact {
-    position: relative;
-    overflow: hidden;
-    padding: 125px 9%;
-    background:
-        radial-gradient(
-            circle at 50% 0%,
-            rgba(184,151,96,.18),
-            transparent 55%
-        ),
-        var(--brown);
-}
-
-.contact-content {
-    position: relative;
-    z-index: 2;
-    max-width: 760px;
-    margin: auto;
-}
-
-.contact .eyebrow {
-    margin-bottom: 30px;
-}
-
-.contact h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(15px, 6vw, 18px);
-    line-height: 1.2;
-    font-weight: 400;
-}
-
-.contact h2 em {
-    color: var(--gold-light);
-}
-
-.contact-description {
-    max-width: 550px;
-    margin: 28px auto 38px;
-    color: #D5C9B9;
-    font-size: 14px;
-    line-height: 2;
-}
-
-.contact-buttons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 18px;
-}
-
-.contact-secondary {
-    padding: 18px 24px;
-    border: 1px solid rgba(211,183,131,.55);
-    color: var(--gold-light);
-    font-size: 10px;
-    letter-spacing: 1.3px;
-    transition: .3s;
-}
-
-.contact-secondary:hover {
-    background: var(--gold-light);
-    color: var(--brown);
-}
-
-.contact-details {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 65px;
-}
-
-.contact-details span {
-    color: var(--gold);
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-.contact-details a {
-    color: white;
-    font-family: 'Playfair Display', serif;
-    font-size: 21px;
-}
-
-.contact-signature {
-    margin-top: 75px;
-    padding-top: 25px;
-    border-top: 1px solid rgba(211,183,131,.25);
-    color: #BDAE9C;
-    font-size: 9px;
-    letter-spacing: 3px;
-}
-
-@media (max-width: 650px) {
-
     .contact {
         padding: 85px 6%;
     }
@@ -798,31 +816,13 @@ img {
     .contact-details {
         margin-top: 45px;
     }
-/* LOGO DE LA BARRE DE NAVIGATION */
 
-header .logo {
-    width: 32px !important;
-    height: 32px !important;
-    display: flex !important;
-    align-items: center;
-    justify-content: flex-start;
-    flex-shrink: 0;
+    .footer-bottom {
+        flex-direction: column;
+        gap: 18px;
+    }
 }
 
-header .logo img,
-header .logo-image {
-    width: 32px !important;
-    height: 32px !important;
- 
-    max-width: 32px !important;
-    max-height: 32px !important;
-    object-fit: contain;
-    display: block;
-}
-header .logo-image {
-    width: 25px !important;
-    height: 25px !important;
-    max-width: 25px !important;
-    max-height: 25px !important;
-    object-fit: contain !important;
-}
+/* ==================================================
+   FIN DU CSS
+================================================== */
