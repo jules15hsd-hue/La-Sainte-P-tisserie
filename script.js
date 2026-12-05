@@ -1,6 +1,6 @@
 
 /* =====================================
-   LES 2 LOUBARDS SUCRÉS
+   La Sainte-Pâtisserie
    INTERACTIONS DU SITE
 ===================================== */
 
