@@ -798,15 +798,10 @@ img {
     .contact-details {
         margin-top: 45px;
     }
-   .logo img {
-    width: 75px;
-    height: 75px;
+   .logo-image {
+    width: 45px;
+    height: 45px;
     object-fit: contain;
     display: block;
+    background: transparent;
 }
-
-    .contact-signature {
-        margin-top: 50px;
-    }
-}
-
