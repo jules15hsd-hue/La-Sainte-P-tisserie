@@ -3,7 +3,7 @@ emailjs.init({
     publicKey: "5S89ekjHvKYTR3wp7"
 });
 /* ==================================================
-   LES 2 LOUBARDS SUCRÉS
+   La Sainte-Pâtisserie
    SYSTÈME COMPLET DE COMMANDE
 ================================================== */
 
@@ -282,7 +282,7 @@ function createOrderSummary() {
 
     let summary = "";
 
-    summary += "LES 2 LOUBARDS SUCRÉS\n";
+    summary += "LA SAINTE-PÂTISSERIE\n";
     summary += "RÉCAPITULATIF DE LA DEMANDE\n\n";
 
     summary += "PRODUITS :\n";
@@ -501,4 +501,4 @@ document.getElementById("submit-order").addEventListener(
     submitOrder
 );
 
-console.log("Les 2 Loubards Sucrés : boutique chargée !");
+console.log("La Sainte-Pâtisserie : boutique chargée !");
